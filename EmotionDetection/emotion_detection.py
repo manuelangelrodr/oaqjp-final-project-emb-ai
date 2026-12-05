@@ -31,6 +31,20 @@ def emotion_detector(text_to_analyze):
         timeout=30
     )
 
+    # Handle invalid input
+    if response.status_code == 400:
+        return {
+            "anger": None,
+            "disgust": None,
+            "fear": None,
+            "joy": None,
+            "sadness": None,
+            "dominant_emotion": None
+        }
+
+    # Check for other unsuccessful HTTP responses
+    response.raise_for_status()
+
     # Convert the response text into a Python dictionary
     response_dict = json.loads(response.text)
 
@@ -43,7 +57,6 @@ def emotion_detector(text_to_analyze):
     joy_score = emotions["joy"]
     sadness_score = emotions["sadness"]
 
-    # Create a dictionary containing the five emotions
     emotion_scores = {
         "anger": anger_score,
         "disgust": disgust_score,

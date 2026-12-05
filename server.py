@@ -12,19 +12,24 @@ app = Flask(__name__)
 def emotion_detector_route():
     """Analyze the input text and return the formatted result."""
 
-    text_to_analyze = request.args.get("textToAnalyze")
+    text_to_analyze = request.args.get("textToAnalyze", "")
 
     response = emotion_detector(text_to_analyze)
+
+    dominant_emotion = response["dominant_emotion"]
+
+    # Handle invalid input
+    if dominant_emotion is None:
+        return "Invalid text! Please try again!"
 
     anger = response["anger"]
     disgust = response["disgust"]
     fear = response["fear"]
     joy = response["joy"]
     sadness = response["sadness"]
-    dominant_emotion = response["dominant_emotion"]
 
     return (
-        f"For the given statement, the system response is "
+        "For the given statement, the system response is "
         f"'anger': {anger}, "
         f"'disgust': {disgust}, "
         f"'fear': {fear}, "
