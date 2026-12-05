@@ -10,15 +10,12 @@ app = Flask(__name__)
 
 @app.route("/emotionDetector")
 def emotion_detector_route():
-    """Analyze the input text and return the formatted result."""
-
+    """Analyze the input text and return the formatted emotion scores."""
     text_to_analyze = request.args.get("textToAnalyze", "")
-
     response = emotion_detector(text_to_analyze)
 
     dominant_emotion = response["dominant_emotion"]
 
-    # Handle invalid input
     if dominant_emotion is None:
         return "Invalid text! Please try again!"
 
@@ -41,8 +38,7 @@ def emotion_detector_route():
 
 @app.route("/")
 def render_index_page():
-    """Render the main page of the application."""
-
+    """Render the main page of the Emotion Detection application."""
     return render_template("index.html")
 
 
